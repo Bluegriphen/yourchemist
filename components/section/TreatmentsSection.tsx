@@ -2,9 +2,9 @@ import React from 'react'
 
 const TreatmentsSection = () => {
   return (
-    <div>
-      Treatment Section
-    </div>
+    <section>
+      <div></div>
+    </section>
   )
 }
 
