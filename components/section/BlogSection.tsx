@@ -38,8 +38,8 @@ function BlogPostsSkeleton() {
 
 const BlogSection = () => {
   return (
-    <section className="relative flex w-full justify-center overflow-hidden">
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[281px] w-full">
+    <section className="relative flex w-full justify-center mb-20">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0  w-full">
           <BlogBg/>
         </span>
         <div className='container-page relative z-10 flex justify-center '>
