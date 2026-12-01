@@ -1,48 +1,72 @@
 import React from 'react'
 import Image from 'next/image'
-import photo1 from '@/public/images/image.png'
+import Link from 'next/link'
 import HorizontalBar from './HorizontalBar'
 import UserIcon from '../icons/UserIcon'
 import FileIcon from '../icons/FileIcon'
-import Link from 'next/link'
-const BlogCard = () => {
+import {urlFor} from '@/sanity/lib/image'
+import fallbackPhoto from '@/public/images/image.png'
+import { BlogPost } from '@/lib/types'
+import ArrowIcon from '../icons/ArrowIcon'
+
+interface BlogCardProps {
+  post: BlogPost
+}
+
+const BlogCard = ({post}: BlogCardProps) => {
+  const imageUrl = post.mainImage?.asset
+    ? urlFor(post.mainImage).width(850).height(1078).url()
+    : fallbackPhoto
+
   return (
     <div className="w-[425px] h-[539px]">
-      <div className="relative w-full h-full relative rounded-card border border-[#DFDFDF] overflow-hidden shadow-[0px_4.32px_19.82px_0px_#00000007,0px_14.52px_66.56px_0px_#0000000B,0px_65px_250px_0px_#00000012]">
+      <div className="group relative w-full h-full rounded-card border border-[#DFDFDF] overflow-hidden shadow-[0px_4.32px_19.82px_0px_#00000007,0px_14.52px_66.56px_0px_#0000000B,0px_65px_250px_0px_#00000012] transition-colors duration-300 hover:border-[#70B916]">
         <Image
-          src={photo1}
-          alt="photo"
+          src={imageUrl}
+          alt={post.mainImage?.alt || post.title}
           fill
           className="object-cover"
         />
 
         {/* Linear Gradient Overlay */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.1)_20.96%,#FFFFFF_88.5%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.2)_0%,rgba(255,255,255,0.6)_20.96%,#FFFFFF_40%)] opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
 
-    {/* Horizontal bar  */}
-    <div className="absolute right-10">
-        <HorizontalBar/>
-    </div>
-
-    <div className="absolute bottom-7 left-7">
-        
-        <div className='flex flex-col gap-4'>
-            <div className='flex gap-[23px]'>
-               <p className='flex gap-2 font-[400] text-[14px] text-dark-gray'>
-                    <span><FileIcon/></span>Lifestyle & Wellness</p>
-                <p className='flex gap-2 font-[400] text-[14px] text-dark-gray'>
-                    <span><UserIcon/></span>By Admin</p>
-            </div>
-            <p className='text-main font-[600] text-[20px]'>Managing Seasonal Allergies: <br/> Simple Steps for Relief</p>
-            
-            <Link href="#" className='text-primary font-[600]text-[16px] gap-1 flex'>Read More
-            
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M4 12L20 12M14 6L20 12L14 18" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="#70B916"/>
-</svg>
-</Link>
+        {/* Horizontal bar */}
+        <div className="absolute right-10">
+          <HorizontalBar publishedAt={post.publishedAt} />
         </div>
-    </div>
+
+        <div className="absolute bottom-7 left-7 pr-7">
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-[23px]">
+              <p className="flex gap-2 font-[400] text-[14px] text-dark-gray">
+                <span>
+                  <FileIcon />
+                </span>
+                {post.category}
+              </p>
+              <p className="flex gap-2 font-[400] text-[14px] text-dark-gray">
+                <span>
+                  <UserIcon />
+                </span>
+                By {post.author}
+              </p>
+            </div>
+
+            <p className="text-main font-[600] text-[20px] line-clamp-2">
+              {post.title}
+            </p>
+
+            <Link
+              href={`/blog/${post.slug}`}
+              className="text-primary font-[600] text-[16px] gap-1 flex items-center "
+            >
+              Read More
+             <span className="hover:translate-x-1"><ArrowIcon /></span>
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   )
