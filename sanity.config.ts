@@ -17,6 +17,10 @@ export default defineConfig({
     seofields({
       healthDashboard: false,
       geo: false,
+      seoPreview: {
+        titleSuffix: "The Pharmacist",
+      },
+      defaultHiddenFields: ["hreflangs"],
       fieldGroups: [
         {
           name: "meta",

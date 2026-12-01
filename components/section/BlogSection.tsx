@@ -1,4 +1,4 @@
-import React from 'react'
+
 import BlogBg from '../icons/BlogBg'
 import BlogCard from '../ui/BlogCard'
 
