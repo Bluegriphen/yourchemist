@@ -63,6 +63,21 @@
  
 }
 
+.product-slide {
+  padding: 0 12px;
+}
+
+.custom-dots {
+  bottom: -36px;
+}
+
+.custom-dots li {
+  margin: 0 3px;
+}
+
+.custom-dots li.slick-active span {
+  background: var(--color-primary);
+}
 
 
  /* @theme {

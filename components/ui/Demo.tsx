@@ -1,86 +1,36 @@
-import {defineField, defineType} from 'sanity'
+import { ProductCard } from "@/components/ui/ProductCard";
+import { CarouselControls } from "@/components/ui/CarouselControls";
+import { Button } from "@/components/ui/Button";
+import { PRODUCTS } from "@/data/home-data";
 
-export const blogType = defineType({
-  name: 'blog',
-  title: 'Blog Post',
-  type: 'document',
-  fields: [
-    defineField({
-      name: 'title',
-      title: 'Title',
-      type: 'string',
-      description: 'e.g. Managing Seasonal Allergies: Simple Steps for Relief',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      description: 'Used for the "Read More" link URL (e.g. /blog/managing-seasonal-allergies)',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'mainImage',
-      title: 'Cover Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        defineField({
-          name: 'alt',
-          title: 'Alt Text',
-          type: 'string',
-          validation: (Rule) => Rule.required(),
-        }),
-      ],
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'category',
-      title: 'Category',
-      type: 'string',
-      description: 'e.g. Lifestyle & Wellness',
-      options: {
-        list: [
-          {title: 'Lifestyle & Wellness', value: 'Lifestyle & Wellness'},
-          {title: 'Nutrition', value: 'Nutrition'},
-          {title: 'Fitness', value: 'Fitness'},
-        ],
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'author',
-      title: 'Author Name',
-      type: 'string',
-      initialValue: 'Admin',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'publishedAt',
-      title: 'Published Date',
-      type: 'datetime',
-      description: 'Feeds the day ("16") and month/year ("Jan 2025") in HorizontalBar',
-      initialValue: () => new Date().toISOString(),
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'body',
-      title: 'Article Body',
-      type: 'array',
-      of: [{type: 'block'}, {type: 'image'}],
-    }),
-  ],
-  preview: {
-    select: {
-      title: 'title',
-      subtitle: 'category',
-      media: 'mainImage',
-    },
-  },
-})
+
+export function ProductsSection() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-14">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="max-w-2xl text-2xl font-extrabold text-brand-teal sm:text-3xl">
+          From Everyday Relief to Ongoing Wellbeing, Discover Trusted Medicines &{" "}
+          <span className="text-brand-green">Pharmacy Essentials</span>
+        </h2>
+        <CarouselControls />
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {PRODUCTS.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+
+      {/* Pagination indicator dots */}
+      <div className="mt-6 flex justify-center gap-1.5">
+        <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
+        <span className="h-1.5 w-6 rounded-full bg-brand-green" />
+        <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
+      </div>
+
+      <div className="mt-6 text-center">
+        <Button href="/shop">Shop Pharmacy Essentials</Button>
+      </div>
+    </section>
+  );
+}

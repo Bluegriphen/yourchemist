@@ -23,3 +23,17 @@ export interface BlogPost {
     }
   }
 }
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  prescriptionOnly?: boolean;
+  saveAmount?: string;
+  rating: number;
+  reviewCount: number;
+  price: number;
+  originalPrice?: number;
+  unitInfo: string;
+}

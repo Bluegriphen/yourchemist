@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar'
 import BlogSection from '@/components/section/BlogSection'
 import FAQsSection from '@/components/section/FAQsSection'
 import { HeroSection } from '@/components/section/HeroSection'
+import ProductSection from '@/components/section/ProductSection'
 import ServicesSection from '@/components/section/ServicesSection'
 import StatsSection from '@/components/section/StatsSection'
 import TreatmentsSection from '@/components/section/TreatmentsSection'
@@ -19,6 +20,7 @@ const page = () => {
       
       <HeroSection />
     </div>
+    <ProductSection/>
       <ServicesSection/>
       <TreatmentsSection/>
       <StatsSection/>
