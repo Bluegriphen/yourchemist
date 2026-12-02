@@ -20,9 +20,10 @@ const page = () => {
       
       <HeroSection />
     </div>
+
+      <TreatmentsSection/>
     <ProductSection/>
       <ServicesSection/>
-      <TreatmentsSection/>
       <StatsSection/>
       <FAQsSection/>
       <BlogSection/>

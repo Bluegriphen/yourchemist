@@ -12,7 +12,7 @@ const links = [
 
 export default function MensHealthCard() {
   return (
-    <div className="relative w-full max-w-96.25 aspect-425/539 overflow-hidden rounded-2xl bg-slate-900">
+    <div className="relative w-full max-w-[425px] h-full max-h-[539px] aspect-425/539 overflow-hidden rounded-2xl bg-slate-900">
       {/* Background Image */}
       <Image
         src={photo}

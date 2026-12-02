@@ -3,7 +3,7 @@ import { Product } from "@/lib/types";
 import photoOne from "../../public/images/image.png";
 import Image from "next/image";
 import StarIcon2 from "../icons/StarIcon2";
-//
+
 const ProductCard = ({ product }: { product: Product }) => {
   return (
     <div className="flex flex-col justify-between gap-[10px] rounded-[20px] border border-[#E8E8E8] bg-white p-4 shadow-[0px_4px_6px_0px_#41414114] transition">
