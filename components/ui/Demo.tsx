@@ -1,67 +1,75 @@
-import Link from "next/link";
-import { MapPin, Search, ShoppingCart, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import React from 'react';
+import Link from 'next/link';
+import { ServiceItem } from '@/types/service';
 
-const NAV_ITEMS = [
-  { label: "NHS Care & Support", hasDropdown: true },
-  { label: "Everyday Ailments", hasDropdown: true },
-  { label: "Lifestyle treatments", hasDropdown: true },
-  { label: "Shop", hasDropdown: false },
-];
-
-export function Header() {
-  return (
-    <header className="relative z-30 w-full">
-      {/* Top utility bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs text-gray-600">
-        <div className="flex items-center gap-4">
-          <Link href="/about" className="hover:text-brand-teal">About</Link>
-          <span className="text-gray-300">|</span>
-          <Link href="/contact" className="hover:text-brand-teal">Contact us</Link>
-          <span className="text-gray-300">|</span>
-          <Link href="/login" className="hover:text-brand-teal">Account Login</Link>
-        </div>
-
-        <Link
-          href="/pharmacy-finder"
-          className="inline-flex items-center gap-1 font-semibold text-brand-teal hover:text-brand-green"
-        >
-          <MapPin className="h-3.5 w-3.5" /> Pharmacy Finder
-        </Link>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <div className="mx-auto max-w-7xl px-4">
-        <nav className="flex items-center justify-between rounded-full bg-white px-6 py-3 shadow-sm">
-          <Link href="/" className="text-xl font-extrabold tracking-tight">
-            <span className="text-brand-teal">Your</span>
-            <span className="text-brand-green">Chemist</span>
-          </Link>
-
-          <ul className="hidden items-center gap-6 lg:flex">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label}>
-                <button className="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal hover:text-brand-green">
-                  {item.label}
-                  {item.hasDropdown && <ChevronDown className="h-3.5 w-3.5" />}
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-4">
-            <button aria-label="Search" className="text-brand-teal hover:text-brand-green">
-              <Search className="h-4 w-4" />
-            </button>
-            <button aria-label="Cart" className="text-brand-teal hover:text-brand-green">
-              <ShoppingCart className="h-4 w-4" />
-            </button>
-            <Button href="/prescriptions" size="sm">
-              Order Prescriptions
-            </Button>
-          </div>
-        </nav>
-      </div>
-    </header>
-  );
+interface ServiceCardProps extends Omit<ServiceItem, 'id'> {
+  className?: string;
 }
+
+const ArrowRightIcon = () => (
+  <svg
+    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M3.33337 8H12.6667M12.6667 8L8.66671 4M12.6667 8L8.66671 12"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const ServiceCard: React.FC<ServiceCardProps> = ({
+  badge,
+  title,
+  description,
+  href,
+  variant,
+  colSpanClass = '',
+  illustration,
+  extraFooter,
+  className = '',
+}) => {
+  const isGreen = variant === 'green';
+
+  return (
+    <Link
+      href={href}
+      className={`group relative overflow-hidden rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[225px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+        isGreen ? 'bg-[#74C415] text-white' : 'bg-[#4B5B6B] text-white'
+      } ${colSpanClass} ${className}`}
+    >
+      {/* Decorative Background Graphic */}
+      {illustration}
+
+      {/* Card Body */}
+      <div className="relative z-10 max-w-[68%] sm:max-w-[65%]">
+        <span className="inline-block rounded-full bg-[#093D4E] px-3.5 py-1 text-xs font-medium tracking-wide text-white mb-4">
+          {badge}
+        </span>
+
+        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2.5">
+          {title}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-white/90 font-normal">
+          {description}
+        </p>
+      </div>
+
+      {/* Card Footer */}
+      <div className="relative z-10 mt-8 flex items-end justify-between">
+        <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
+          Explore
+          <ArrowRightIcon />
+        </span>
+
+        {extraFooter}
+      </div>
+    </Link>
+  );
+};

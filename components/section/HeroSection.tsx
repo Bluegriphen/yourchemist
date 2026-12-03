@@ -2,8 +2,9 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Button from "../ui/Button";
-import ServiceCard from "../ui/ServiceCard";
 import HeroCard from "../ui/HeroCard";
+import { HeroCardIconOne, HeroCardIconTwo } from "../icons/HeroCardIcon";
+import PrimaryHeroCard from "../ui/HeroCard";
 
 
 
@@ -46,7 +47,24 @@ export function HeroSection() {
           </form>
         </div>
 
-        <HeroCard/>
+       <div className="grid grid-cols-1 md:grid-cols-12 gap-[20px]">
+       <PrimaryHeroCard
+  badgeText="Starting from £99.00"
+  title="Travel Vaccination"
+  description="Protect your trip with fast vaccinations for safe stress-free travel abroad anytime."
+  href="/services/travel-vaccination"
+  icon={<HeroCardIconOne />}
+  iconClassName="top-0 right-0"
+/>
+<PrimaryHeroCard
+  badgeText="Starting from £149.00"
+  title="Weight Management"
+  description="Achieve your goals with expert guidance on modern treatments today."
+  href="/services/weight-management"
+  icon={<HeroCardIconTwo  />}
+  iconClassName="bottom-0 right-2"
+/>
+       </div>
 
         <div className="mt-8 text-center">
           <Button href="/services">View All Services</Button>

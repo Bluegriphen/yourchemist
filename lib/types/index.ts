@@ -1,3 +1,4 @@
+
 export interface ServiceItem {
     id: string;
   badge: string;
@@ -37,3 +38,14 @@ export interface Product {
   originalPrice?: number;
   unitInfo: string;
 }
+
+
+export interface HeroCardProps  {
+  badgeText: string;
+   title: string;
+   description: string;
+   href?: React.ComponentProps<typeof Link>['href'];
+   icon?: React.ReactNode;
+   iconClassName?: string;
+   className?: string;
+};

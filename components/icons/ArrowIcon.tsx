@@ -14,7 +14,7 @@ const ArrowIcon = () => {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  stroke="#70B916"
+                  stroke='currentColor'
                 />
               </svg>
   )
