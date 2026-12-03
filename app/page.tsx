@@ -9,15 +9,14 @@ import StatsSection from '@/components/section/StatsSection'
 import TreatmentsSection from '@/components/section/TreatmentsSection'
 import { HeroBackground } from '@/components/ui/HeroBackground'
 
-
 const page = () => {
   return (
     <div>
 
-      <Navbar/>
+      {/* <Navbar/> */}
      <div className="relative isolate">
       <HeroBackground />
-      
+      <Navbar/>
       <HeroSection />
     </div>
 

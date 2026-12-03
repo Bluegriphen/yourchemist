@@ -8,6 +8,7 @@ import ChevronDown from '../icons/ChevronDown';
 import Search from '../icons/Search';
 import ShoppingCart from '../icons/ShoppingCart';
 import Button from '../ui/Button';
+import MapPin from '../icons/MapPin';
 
 const navItems = [
   {
@@ -36,8 +37,22 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropDown, setOpenDropDown] = useState<string | null>(null); 
   return (
-    <header className='sticky top-4 sm:px-6 lg"px-8'>
-      <nav className='mx-auto flex justify-between py-3 px-6 rounded-[30px] shadow-[0px_0.48px_9.97px_0px_#FAAE4303,0px_1.09px_22.64px_0px_#FAAE4304,0px_1.89px_39.41px_0px_#FAAE4305,0px_3.01px_62.61px_0px_#FAAE4306,0px_4.64px_96.6px_0px_#FAAE4307,0px_7.24px_150.74px_0px_#FAAE4308,0px_12.01px_250px_0px_#FAAE430D,0px_24px_250px_0px_#FAAE430D]  items-center'>
+    <header className='sticky top-7 sm:px-6   z-30'>
+      <div className='flex justify-between'>
+        <div className='text-main flex gap-[20px] ml-4 font-[400]'>
+          <Link href="#" className='text-[16px]'>About</Link>
+    <span>|</span>
+          <Link href="#">Contact us</Link>
+    <span>|</span>
+          <Link href="#" >Account Login</Link>
+        </div>
+         <Link
+                  href="/pharmacy-finder"
+                  className="inline-flex items-center gap-1 font-semibold text-brand-teal hover:text-brand-green"
+                ><MapPin/> Pharmacy Finder
+                </Link>
+      </div>
+      <nav className='mx-auto flex justify-between bg-white py-3 px-6 rounded-[30px] shadow-[0px_0.48px_9.97px_0px_#FAAE4303,0px_1.09px_22.64px_0px_#FAAE4304,0px_1.89px_39.41px_0px_#FAAE4305,0px_3.01px_62.61px_0px_#FAAE4306,0px_4.64px_96.6px_0px_#FAAE4307,0px_7.24px_150.74px_0px_#FAAE4308,0px_12.01px_250px_0px_#FAAE430D,0px_24px_250px_0px_#FAAE430D]  items-center'>
 
         {/* logo  */}
         <Link href="#">
