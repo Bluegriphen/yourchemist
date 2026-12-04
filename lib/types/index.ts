@@ -33,7 +33,6 @@ export interface Product {
   image: string;
   prescriptionOnly?: boolean;
   saveAmount?: string;
-  rating: number;
   reviewCount: number;
   price: number;
   originalPrice?: number;
