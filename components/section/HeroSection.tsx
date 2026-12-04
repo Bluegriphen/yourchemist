@@ -47,7 +47,7 @@ export function HeroSection() {
           </form>
         </div>
 
-       <div className="grid grid-cols-1 md:grid-cols-12 gap-[20px]">
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
        <PrimaryHeroCard
   badgeText="Starting from £99.00"
   title="Travel Vaccination"

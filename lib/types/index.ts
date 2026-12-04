@@ -1,3 +1,4 @@
+import Link from "next/link";
 
 export interface ServiceItem {
     id: string;
@@ -49,3 +50,10 @@ export interface HeroCardProps  {
    iconClassName?: string;
    className?: string;
 };
+
+
+export interface FaqItem {
+  _id:string;
+  question:string;
+  answer:string;
+}

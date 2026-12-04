@@ -14,3 +14,11 @@ export const BLOG_QUERY = defineQuery(`
         }
     }
     `)
+
+
+export const FAQ_QUERY = defineQuery(`
+    *[_type == "faqs"]{
+  id,
+  question,
+  answer
+}`)

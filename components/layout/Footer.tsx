@@ -151,10 +151,15 @@ const Footer = () => {
                 industry. Lorem Ipsum has been the.
               </p>
               <div className="flex gap-4">
+                <Link href="https://www.facebook.com/">
                 <Facebook />
-                <Twitter />
+                </Link>
+                <Link href="https://x.com"><Twitter /></Link>
+                <Link href="https://www.instagram.com">
                 <Instagram />
-                <LinkedIn />
+                </Link>
+               <Link href="https://in.linkedin.com/">
+                <LinkedIn /></Link>
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <Image src={rp} alt="Registered pharmacy" />

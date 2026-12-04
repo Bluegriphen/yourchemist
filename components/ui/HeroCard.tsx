@@ -18,8 +18,8 @@ const PrimaryHeroCard = ({
   description,
   href = '#',
   icon,
-  iconClassName = 'top-0 right-0', // Customize SVG placement per card
-  className = '', // Customize width, height, or grid span
+  iconClassName = 'top-0 right-0', 
+  className = '', 
 }: PrimaryHeroCardProps) => {
   return (
     <div
