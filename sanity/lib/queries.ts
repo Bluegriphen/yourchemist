@@ -22,3 +22,11 @@ export const FAQ_QUERY = defineQuery(`
   question,
   answer
 }`)
+
+
+export const STATUS_QUERY = defineQuery(`
+    *[_type == "status"]| order(order asc){
+  label, 
+  value,
+  order
+}`)

@@ -49,11 +49,17 @@ export interface HeroCardProps  {
    icon?: React.ReactNode;
    iconClassName?: string;
    className?: string;
-};
+}
 
 
 export interface FaqItem {
   _id:string;
   question:string;
   answer:string;
+}
+
+export interface StatusCardProps {
+  icon: React.ReactNode;
+  value:string;
+  label:string;
 }
