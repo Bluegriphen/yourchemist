@@ -30,3 +30,19 @@ export const STATUS_QUERY = defineQuery(`
   value,
   order
 }`)
+
+export const PRODUCTS_QUERY = defineQuery(`
+  *[_type == "product"] | order(_createdAt desc) {
+    "id": _id,
+    name,
+    "slug": slug.current,
+    description,
+    "image": image.asset->url,
+    prescriptionOnly,
+    saveAmount,
+    reviewCount,
+    price,
+    originalPrice,
+    "unitInfo": unitPrice
+  }
+`)

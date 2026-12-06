@@ -29,6 +29,7 @@ export interface BlogPost {
 export interface Product {
   id: string;
   name: string;
+  slug:string;
   description: string;
   image: string;
   prescriptionOnly?: boolean;
