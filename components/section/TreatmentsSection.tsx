@@ -1,6 +1,10 @@
-import React from "react";
-import ChevronLeft from "../icons/ChevronLeft";
-import ChevronRight from "../icons/ChevronRight";
+"use client";
+
+import { useRef } from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 import LeftArrow from "../icons/LeftArrow";
 import RightArrow from "../icons/RightArrow";
 import TreatmentCard from "../home/treatment/TreatmentCard";
@@ -12,32 +16,87 @@ import photo from "../../public/images/iPhone 12 Pro.svg";
 import PhoneIcon from "../icons/PhoneIcon";
 import LogoIcon from "../../public/Logo.svg";
 
+
+const treatments = [
+  { id: 1, title: "Treatment 1" },
+  { id: 2, title: "Treatment 2" },
+  { id: 3, title: "Treatment 3" },
+  { id: 4, title: "Treatment 4" },
+];
+
 const TreatmentsSection = () => {
+  const sliderRef = useRef<Slider | null>(null);
+
+  const settings = {
+    dots: false,
+    arrows: false, 
+    infinite: true,
+    speed: 500,
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
   return (
-    <section className="w-full flex justify-center items-center">
+    <section className="w-full flex justify-center items-center mt-[100px]">
       <div className="container-page flex flex-col gap-6">
-        {/* row 1  */}
+       
         <div className="flex justify-between items-center">
           <h2 className="font-semibold text-[40px]">
             Looking for Better Health? Browse Our{" "}
             <span className="text-primary">Treatments</span> or Refill Your{" "}
             <span className="text-primary">Prescriptions </span> Today
           </h2>
-          <div className="flex ">
-            <button className="h-11 w-11 ">
+          <div className="flex gap-2 shrink-0">
+            <button
+              type="button"
+              aria-label="Previous treatments"
+              onClick={() => sliderRef.current?.slickPrev()}
+              className="h-11 w-11 flex items-center justify-center cursor-pointer"
+            >
               <LeftArrow />
             </button>
-            <button className="h-11 w-11 ">
+            <button
+              type="button"
+              aria-label="Next treatments"
+              onClick={() => sliderRef.current?.slickNext()}
+              className="h-11 w-11 flex items-center justify-center cursor-pointer"
+            >
               <RightArrow />
             </button>
           </div>
         </div>
-        {/* row 2  */}
-        <div className="grid gap-6 lg:grid-cols-3">
-          <TreatmentCard />
-          <TreatmentCard />
-          <div className="w-[425px] h-[539px] relative overflow-hidden bg-[linear-gradient(297.6deg,rgba(178,210,54,0.13)_17.17%,rgba(255,255,255,0.13)_82.83%),linear-gradient(0deg,#FFFFFF,#FFFFFF)]  rounded-[20px]">
-            <div className=" ">
+
+{/* treatment cad  */}
+        <div className="grid gap-6 lg:grid-cols-3 items-stretch">
+          <div className="lg:col-span-2 min-w-0">
+            <Slider ref={sliderRef} {...settings} className="treatment-slider">
+              {treatments.map((item) => (
+                <div key={item.id} className="px-3">
+                  <TreatmentCard data={item} />
+                </div>
+              ))}
+            </Slider>
+          </div>
+
+              {/* mobile card  */}
+          <div className="w-full max-w-[425px] h-[539px] relative overflow-hidden bg-[linear-gradient(297.6deg,rgba(178,210,54,0.13)_17.17%,rgba(255,255,255,0.13)_82.83%),linear-gradient(0deg,#FFFFFF,#FFFFFF)] rounded-[20px]">
+            <div>
               <h3 className="text-dark-gray font-[600] text-[32px]">
                 Order your prescriptions anytime using our mobile app.
               </h3>
@@ -57,13 +116,14 @@ const TreatmentsSection = () => {
               <span className="absolute bottom-0 right-14">
                 <PhoneIcon />
               </span>
-              <div className="absolute bottom-12  right-20">
+              <div className="absolute bottom-12 right-20">
                 <Image src={LogoIcon} alt="Logo" width={150} />
               </div>
             </div>
           </div>
         </div>
-        {/* row 3  */}
+
+       
         <div className="flex justify-center items-center">
           <button className="bg-primary py-4 px-6 flex items-center gap-2.5 rounded-[100px]">
             <span className="font-semibold font-agenda text-[16px] text-white text-center">

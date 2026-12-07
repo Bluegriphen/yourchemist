@@ -2,9 +2,9 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Button from "../ui/Button";
-import HeroCard from "../ui/HeroCard";
-import { HeroCardIconOne, HeroCardIconTwo } from "../icons/HeroCardIcon";
-import PrimaryHeroCard from "../ui/HeroCard";
+import HeroCardsSection from "./HeroCardsSection";
+// import { HeroCardIconOne, HeroCardIconTwo } from "../icons/HeroCardIcon";
+// import PrimaryHeroCard from "../ui/HeroCard";
 
 
 
@@ -18,7 +18,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative z-10 pb-14 pt-10 md:pt-14">
+    <section className="relative z-10 pb-14 pt-10  md:pt-14">
       <div className="mx-auto max-w-7xl px-4">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-extrabold leading-[1.1] text-brand-teal sm:text-6xl">
@@ -46,7 +46,7 @@ export function HeroSection() {
             </Button>
           </form>
         </div>
-
+{/* 
        <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
        <PrimaryHeroCard
   badgeText="Starting from £99.00"
@@ -64,11 +64,10 @@ export function HeroSection() {
   icon={<HeroCardIconTwo  />}
   iconClassName="bottom-0 right-2"
 />
-       </div>
+       </div> */}
 
-        <div className="mt-8 text-center">
-          <Button href="/services">View All Services</Button>
-        </div>
+        
+      <HeroCardsSection/>
       </div>
     </section>
   );
