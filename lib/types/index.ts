@@ -113,3 +113,11 @@ export interface MenuSection{
 }
 
 export type MenuDataMap = Record<MenuTabKey, MenuSection>
+
+
+export interface NavItem {
+  label:string
+  hasDropdown: boolean
+  menuKey?: MenuTabKey
+  href?:string
+}
