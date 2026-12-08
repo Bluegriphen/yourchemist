@@ -225,7 +225,7 @@ export const GrayHeroCardTwo = ({
 }: GrayHeroCardTwoProps) => {
   return (
     <div
-      className={`relative flex justify-between overflow-hidden rounded-[20px] bg-secondary p-[24px] min-h-[216px] w-full max-w-[653px] ${className}`}
+      className={`relative flex justify-between overflow-hidden rounded-[20px] bg-secondary p-[24px] h-full w-full ${className}`}
     >
       {/* Left Content */}
       <div className="relative z-10 flex w-full max-w-[370px] flex-col justify-between gap-[20px]">

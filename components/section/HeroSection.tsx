@@ -40,9 +40,7 @@ export function HeroSection() {
               Search
             </Button>
           </form>
-        </div>
-
-        
+        </div>        
       </div>
     </section>
   );
