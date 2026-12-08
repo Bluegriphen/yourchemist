@@ -2,11 +2,6 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Button from "../ui/Button";
-import HeroCardsSection from "./HeroCardsSection";
-// import { HeroCardIconOne, HeroCardIconTwo } from "../icons/HeroCardIcon";
-// import PrimaryHeroCard from "../ui/HeroCard";
-
-
 
 export function HeroSection() {
   const [query, setQuery] = useState("");
@@ -23,7 +18,7 @@ export function HeroSection() {
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-extrabold leading-[1.1] text-brand-teal sm:text-6xl">
             Manage Your <br />
-            <span className="text-brand-green">Health</span> with Ease.
+            <span className="text-primary">Health</span> with Ease.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-sm text-gray-800 sm:text-base">
             From common ailments to daily medications, our pharmacists provide
@@ -46,28 +41,8 @@ export function HeroSection() {
             </Button>
           </form>
         </div>
-{/* 
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
-       <PrimaryHeroCard
-  badgeText="Starting from £99.00"
-  title="Travel Vaccination"
-  description="Protect your trip with fast vaccinations for safe stress-free travel abroad anytime."
-  href="/services/travel-vaccination"
-  icon={<HeroCardIconOne />}
-  iconClassName="top-0 right-0"
-/>
-<PrimaryHeroCard
-  badgeText="Starting from £149.00"
-  title="Weight Management"
-  description="Achieve your goals with expert guidance on modern treatments today."
-  href="/services/weight-management"
-  icon={<HeroCardIconTwo  />}
-  iconClassName="bottom-0 right-2"
-/>
-       </div> */}
 
         
-      <HeroCardsSection/>
       </div>
     </section>
   );

@@ -15,22 +15,18 @@ import Image from "next/image";
 import photo from "../../public/images/iPhone 12 Pro.svg";
 import PhoneIcon from "../icons/PhoneIcon";
 import LogoIcon from "../../public/Logo.svg";
+import { Treatment } from "@/lib/types";
+interface TreatmentsSectionProps {
+  treatments: Treatment[];
+}
 
-
-const treatments = [
-  { id: 1, title: "Treatment 1" },
-  { id: 2, title: "Treatment 2" },
-  { id: 3, title: "Treatment 3" },
-  { id: 4, title: "Treatment 4" },
-];
-
-const TreatmentsSection = () => {
+const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
   const sliderRef = useRef<Slider | null>(null);
 
   const settings = {
     dots: false,
-    arrows: false, 
-    infinite: true,
+    arrows: false,
+    infinite: treatments.length > 2,
     speed: 500,
     slidesToShow: 2,
     slidesToScroll: 1,
@@ -55,7 +51,6 @@ const TreatmentsSection = () => {
   return (
     <section className="w-full flex justify-center items-center mt-[100px]">
       <div className="container-page flex flex-col gap-6">
-       
         <div className="flex justify-between items-center">
           <h2 className="font-semibold text-[40px]">
             Looking for Better Health? Browse Our{" "}
@@ -82,19 +77,21 @@ const TreatmentsSection = () => {
           </div>
         </div>
 
-{/* treatment cad  */}
+        {/* treatment card */}
         <div className="grid gap-6 lg:grid-cols-3 items-stretch">
           <div className="lg:col-span-2 min-w-0">
-            <Slider ref={sliderRef} {...settings} className="treatment-slider">
-              {treatments.map((item) => (
-                <div key={item.id} className="px-3">
-                  <TreatmentCard data={item} />
-                </div>
-              ))}
-            </Slider>
+            {treatments.length > 0 && (
+              <Slider ref={sliderRef} {...settings} className="treatment-slider">
+                {treatments.map((item) => (
+                  <div key={item._id} className="px-3">
+                    <TreatmentCard data={item} />
+                  </div>
+                ))}
+              </Slider>
+            )}
           </div>
 
-              {/* mobile card  */}
+          {/* mobile card */}
           <div className="w-full max-w-[425px] h-[539px] relative overflow-hidden bg-[linear-gradient(297.6deg,rgba(178,210,54,0.13)_17.17%,rgba(255,255,255,0.13)_82.83%),linear-gradient(0deg,#FFFFFF,#FFFFFF)] rounded-[20px]">
             <div>
               <h3 className="text-dark-gray font-[600] text-[32px]">
@@ -123,7 +120,6 @@ const TreatmentsSection = () => {
           </div>
         </div>
 
-       
         <div className="flex justify-center items-center">
           <button className="bg-primary py-4 px-6 flex items-center gap-2.5 rounded-[100px]">
             <span className="font-semibold font-agenda text-[16px] text-white text-center">

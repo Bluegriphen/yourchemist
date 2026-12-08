@@ -449,17 +449,9 @@ const Navbar = () => {
             </div>
           </nav>
 
-          {/* Mega Menu Dropdown */}
-          {currentNavItem?.categories && (
-            <div className="absolute left-0 top-full z-40 w-full pt-3">
-              <NavbarMenu
-                categories={currentNavItem.categories}
-                viewAllLabel={currentNavItem.viewAllLabel}
-                viewAllHref={currentNavItem.viewAllHref}
-                onClose={() => setActiveDropdown(null)}
-              />
-            </div>
-          )}
+         
+
+          <NavbarMenu/>
         </div>
       </div>
     </header>

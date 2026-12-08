@@ -46,3 +46,22 @@ export const PRODUCTS_QUERY = defineQuery(`
     "unitInfo": unitPrice
   }
 `)
+
+
+export const TREATMENT_QUERY = defineQuery(`
+ *[_type == "treatment"] {
+    _id,
+    id,
+    link,
+    href,
+    "img": img.asset->url,
+    links[] {
+      _key,
+      link,
+      label,
+      title,
+      href,
+      slug
+    }
+  }
+  `)

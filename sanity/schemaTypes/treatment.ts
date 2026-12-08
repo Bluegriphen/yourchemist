@@ -11,6 +11,7 @@ export const treatmentType = defineType({
       type: "string",
       validation: (Rule) => Rule.required(),
     }),
+    
     defineField({
       name: "img",
       title: "Main Image",
@@ -18,16 +19,43 @@ export const treatmentType = defineType({
       options: { hotspot: true },
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: "condition",
-      title: "Conditions",
+     defineField({
+      name: "links",
+      title: "Health Links",
       type: "array",
-      of: [{ type: "string" }],
-      description: "Add one or more conditions (e.g. 'Erectile Dysfunction').",
-      validation: (Rule) => Rule.required().min(1),
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Link Label",
+              type: "string",
+            }),
+
+            defineField({
+              name: "href",
+              title: "Link URL",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+                        name:'slug',
+                        title:'Slug',
+                        type:'slug',
+                         
+                        options:{
+                            source:'label',
+                            maxLength:96,
+                        },
+                        validation:(Rule) => Rule.required(),
+                    }),
+          ],
+        },
+      ],
     }),
+   
+
   ],
-  preview: {
-    select: { title: "title", media: "img" },
-  },
+  
 });

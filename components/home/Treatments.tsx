@@ -1,6 +1,3 @@
-import React from "react";
-import ChevronLeft from "../icons/ChevronLeft";
-import ChevronRight from "../icons/ChevronRight";
 import LeftArrow from "../icons/LeftArrow";
 import RightArrow from "../icons/RightArrow";
 import TreatmentCard from "./treatment/TreatmentCard";

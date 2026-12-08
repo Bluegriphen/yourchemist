@@ -1,3 +1,5 @@
+
+import { StaticImageData } from "next/image";
 import Link from "next/link";
 
 export interface ServiceItem {
@@ -63,3 +65,51 @@ export interface StatusCardProps {
   value:string;
   label:string;
 }
+
+export interface TreatmentLink {
+  _key?: string;
+  link?: string;
+  label?: string;
+  title?: string;
+  href?: string;
+  slug?: {
+    _type: "slug";
+    current: string;
+  };
+}
+
+export interface Treatment {
+  _id: string;
+  id?: string | number;
+  link?: string; 
+  href?: string;
+  img: string;
+  links: TreatmentLink[];
+}
+
+
+
+export type MenuTabKey = 'nhs'|'everyday'|'lifestyle'
+
+export interface conditionItem{
+  id:string;
+  title:string;
+  description:string;
+  image:StaticImageData| string;
+  link:string;
+}
+
+export interface MenuCategory {
+  id:string;
+  title:string;
+  conditions:conditionItem[]
+}
+
+export interface MenuSection{
+  viewAllLink: string;
+  defaultCategoryIndex?:number
+  categories:MenuCategory[] 
+
+}
+
+export type MenuDataMap = Record<MenuTabKey, MenuSection>
