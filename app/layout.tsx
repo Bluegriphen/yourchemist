@@ -7,12 +7,7 @@ import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
 
 
-const plusJakartaSans = localFont({
-  src: "../public/fonts/plus-jakarta-sans-latin.woff2",
-  variable: "--font-plus-jakarta",
-  display: "swap",
- 
-});
+
 
 const skModernist = localFont({
   src: "../public/fonts/sk-modernist-regular-webfont.woff2",
@@ -28,8 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${skModernist.variable} antialiased`}
+      className={` ${skModernist.variable} antialiased`}
     >
+      <head>
+        <link rel="stylesheet" href="https://typekit.net" />
+      </head>
+
       <body
         className="min-h-full flex flex-col"
         suppressHydrationWarning

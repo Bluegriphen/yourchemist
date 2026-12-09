@@ -16,7 +16,7 @@ const FAQsSection = async () => {
       <div className="container-page mx-auto">
         <div className="mx-auto w-full max-w-[1147px]">
           <h2 className="mb-7 text-center text-[28px] leading-tight sm:mb-10 sm:text-[36px] lg:text-[40px]">
-            Frequently Asked Questions
+            Got Questions?  We’ve Got Answers
           </h2>
 
           <FaqAccordion faqData={faqData} />

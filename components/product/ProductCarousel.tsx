@@ -72,7 +72,7 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
             aria-label="Previous products"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
           >
-            <LeftArrow />
+            <RightArrow />
           </button>
           <button
             type="button"
@@ -80,7 +80,8 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
             aria-label="Next products"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
           >
-            <RightArrow />
+            
+            <LeftArrow />
           </button>
         </div>
       </div>

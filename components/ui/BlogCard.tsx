@@ -58,10 +58,10 @@ const BlogCard = ({ post }: BlogCardProps) => {
 
             <Link
               href={`/blog/${post.slug}`}
-              className="text-primary font-[600] text-[16px] gap-1 flex items-center "
+              className="group/link text-primary font-[600] text-[16px] gap-1 flex items-center"
             >
               Read More
-              <span className="hover:translate-x-1">
+              <span className="transition-transform duration-200 group-hover/link:translate-x-1">
                 <ArrowIcon />
               </span>
             </Link>

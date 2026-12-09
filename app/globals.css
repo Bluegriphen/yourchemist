@@ -85,3 +85,9 @@
   --font-agenda-condensed: "agenda-one-condensed", sans-serif;
    --font-acumin: "acumin-pro", sans-serif;
 } */
+
+
+@theme inline {
+  
+  --font-agenda: "agenda", sans-serif;
+}

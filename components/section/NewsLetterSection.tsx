@@ -14,7 +14,7 @@ const NewsLetterSection = () => {
             Lorem Ipsum is simply dummy text of the printing and typesetting industry.
             Lorem Ipsum has been the industry standard dummy text.
           </p>
-          <form className='mx-auto w-full max-w-[551px] flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-2 p-2 sm:p-[7px] border border-primary bg-[#B2D23633] rounded-[24px] sm:rounded-[100px]'>
+          <form className='mx-auto w-full max-w-[551px]  h-[60px] flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-2 p-2 sm:p-[7px] border border-primary bg-[#B2D23633] rounded-[100px]'>
             <label htmlFor='newsletter-email' className='sr-only'>
               Email address
             </label>
@@ -26,7 +26,11 @@ const NewsLetterSection = () => {
               placeholder='Enter your email address'
               className='min-w-0 w-full h-12 sm:h-10.75 px-4 sm:px-5 bg-transparent outline-none placeholder:text-gray border-none text-[15px] sm:text-[16px]'
             />
-            <Button >Submit</Button>
+            {/* <Button >Submit</Button> */}
+            <button className="bg-primary text-white py-[16px] h-[43px] px-[24px] -center items-center flex gap-[10px] rounded-[100px]">
+              <span className="text-[16px] font-[600]">Submit</span>
+            </button>
+            
           </form>
         </div>
         
