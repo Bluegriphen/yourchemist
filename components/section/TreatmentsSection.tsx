@@ -81,7 +81,11 @@ const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
         <div className="grid gap-6 lg:grid-cols-3 items-stretch">
           <div className="lg:col-span-2 min-w-0">
             {treatments.length > 0 && (
-              <Slider ref={sliderRef} {...settings} className="treatment-slider">
+              <Slider
+                ref={sliderRef}
+                {...settings}
+                className="treatment-slider"
+              >
                 {treatments.map((item) => (
                   <div key={item._id} className="px-3">
                     <TreatmentCard data={item} />

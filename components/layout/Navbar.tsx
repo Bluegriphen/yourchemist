@@ -71,12 +71,12 @@ const Navbar = () => {
         {/*  Navbar */}
         <div className="relative">
           <nav className="mx-auto flex items-center justify-between rounded-[30px] bg-white px-6 py-3 shadow-[0px_0.48px_9.97px_0px_#FAAE4303,0px_1.09px_22.64px_0px_#FAAE4304,0px_1.89px_39.41px_0px_#FAAE4305,0px_3.01px_62.61px_0px_#FAAE4306,0px_4.64px_96.6px_0px_#FAAE4307,0px_7.24px_150.74px_0px_#FAAE4308,0px_12.01px_250px_0px_#FAAE430D,0px_24px_250px_0px_#FAAE430D]">
-            {/* Logo */}
+            
             <Link href="/">
               <Image src={Logo} alt="Logo" />
             </Link>
 
-            {/* Nav Links */}
+       
             <div className="hidden items-center gap-7 lg:flex">
               {NAV_ITEMS.map((item) => {
                 const isOpen =  Boolean(item.menuKey && activeDropdown === item.menuKey)
@@ -119,7 +119,7 @@ const Navbar = () => {
               })}
             </div>
 
-            {/* Action Buttons */}
+       
             <div className="flex items-center gap-3">
               <button
                 type="button"

@@ -12,6 +12,24 @@ type PrimaryHeroCardProps = {
   className?: string;
 };
 
+
+type GrayHeroCardTwoProps = {
+  badgeText?: string;
+  title?: string;
+  description?: string;
+  href?: React.ComponentProps<typeof Link>["href"];
+  className?: string;
+};
+
+
+type GrayHeroCardProps = {
+  badgeText?: string;
+  title?: string;
+  description?: string;
+  href?: React.ComponentProps<typeof Link>["href"];
+  className?: string;
+};
+
 export const PrimaryHeroCard = ({
   badgeText,
   title,
@@ -25,7 +43,6 @@ export const PrimaryHeroCard = ({
     <div
       className={`relative flex justify-between overflow-hidden bg-primary rounded-[20px] p-[24px] min-h-[210px] ${className}`}
     >
-      {/* Left Content */}
       <div className="relative z-10 flex flex-col justify-between text-white w-full max-w-[340px] gap-[20px]">
         <div className="flex flex-col gap-[16px]">
           <div className="flex flex-col gap-[8px]">
@@ -52,7 +69,6 @@ export const PrimaryHeroCard = ({
         </Link>
       </div>
 
-      {/* Custom SVG Placement */}
       {icon && (
         <div className={`absolute pointer-events-none ${iconClassName}`}>
           {icon}
@@ -62,14 +78,6 @@ export const PrimaryHeroCard = ({
   );
 };
 
-
-type GrayHeroCardProps = {
-  badgeText?: string;
-  title?: string;
-  description?: string;
-  href?: React.ComponentProps<typeof Link>["href"];
-  className?: string;
-};
 
 export const GrayHeroCardOne = ({
   badgeText = "Free for eligible patients",
@@ -82,7 +90,7 @@ export const GrayHeroCardOne = ({
     <div
       className={`relative flex justify-between overflow-hidden rounded-[20px] bg-[#4A5C6D] p-[24px] min-h-[212px] w-full max-w-[777px] ${className}`}
     >
-      {/* Left Content */}
+      
       <div className="relative z-10 flex w-full max-w-[370px] flex-col justify-between gap-[20px]">
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col gap-[8px]">
@@ -110,7 +118,6 @@ export const GrayHeroCardOne = ({
         </Link>
       </div>
 
-      {/* Decorative Background Swirl & Leaves */}
       <div className="pointer-events-none select-none">
         <span className="absolute top-0 right-0">
           <svg
@@ -175,7 +182,6 @@ export const GrayHeroCardOne = ({
         </span>
       </div>
 
-      {/* Bottom-Right NHS Logo Badge */}
       <div className="pointer-events-none absolute right-6 bottom-6 z-10">
         <svg
           width="138"
@@ -208,13 +214,6 @@ export const GrayHeroCardOne = ({
 
 
 
-type GrayHeroCardTwoProps = {
-  badgeText?: string;
-  title?: string;
-  description?: string;
-  href?: React.ComponentProps<typeof Link>["href"];
-  className?: string;
-};
 
 export const GrayHeroCardTwo = ({
   badgeText = "Starting from £30.00",
@@ -227,7 +226,6 @@ export const GrayHeroCardTwo = ({
     <div
       className={`relative flex justify-between overflow-hidden rounded-[20px] bg-secondary p-[24px] h-full w-full ${className}`}
     >
-      {/* Left Content */}
       <div className="relative z-10 flex w-full max-w-[370px] flex-col justify-between gap-[20px]">
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col gap-[8px]">
@@ -255,7 +253,6 @@ export const GrayHeroCardTwo = ({
         </Link>
       </div>
 
-      {/* Decorative Background Swirl */}
       <div className="pointer-events-none select-none">
         <span className="absolute top-0 right-0">
           <svg

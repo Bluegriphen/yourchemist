@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import Slider, { Settings } from 'react-slick';
-import ServiceCard from './ServiceCard';
-import LeftArrow from '../icons/LeftArrow';
-import RightArrow from '../icons/RightArrow';
-import { ServiceCardProps } from '@/lib/types';
+import React, { useRef } from "react";
+import Slider, { Settings } from "react-slick";
+import ServiceCard from "./ServiceCard";
+import LeftArrow from "../icons/LeftArrow";
+import RightArrow from "../icons/RightArrow";
+import { ServiceCardProps } from "@/lib/types";
 
 interface ServicesSliderProps {
   services: ServiceCardProps[];

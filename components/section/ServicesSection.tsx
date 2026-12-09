@@ -1,23 +1,21 @@
-import { EllipseOne, EllipseThree, EllipseTwo } from '../ui/Ellipse';
-import img1 from '@/public/images/image 14.svg';
-import img2 from '@/public/images/image 15.svg';
-import Image from 'next/image';
-import { client } from '@/sanity/lib/client';
-import { SERVICE_QUERY } from '@/sanity/lib/queries';
-import { ServiceCardProps } from '@/lib/types';
-import ServiceSlider from '../ui/ServiceSlider';
+import { EllipseOne, EllipseThree, EllipseTwo } from "../ui/Ellipse";
+import img1 from "@/public/images/image 14.svg";
+import img2 from "@/public/images/image 15.svg";
+import Image from "next/image";
+import { client } from "@/sanity/lib/client";
+import { SERVICE_QUERY } from "@/sanity/lib/queries";
+import { ServiceCardProps } from "@/lib/types";
+import ServiceSlider from "../ui/ServiceSlider";
 
 const ServicesSection = async () => {
-  'use cache';
+  "use cache";
   const serivices: ServiceCardProps[] = await client.fetch(SERVICE_QUERY);
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#DCEAC7] via-[#EBF1DB] to-[#F7D1A1] py-16 pl-6 md:pl-16 lg:pl-24 flex justify-center">
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        
         <span className="absolute top-0  origin-top-left scale-[0.45] sm:scale-75 lg:scale-100">
           <EllipseOne />
         </span>

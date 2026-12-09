@@ -6,7 +6,7 @@ const HeroCardsSection = () => {
   return (
     <div className="relative z-10 flex justify-center  w-full px-4 sm:px-6 lg:px-8 mt-8 lg:mt-[100px]">
       <div className="w-full max-w-[1321px] h-auto top-[712px] flex flex-col gap-[20px]">
-        {/* Row 1 */}
+        {/* row 1 */}
         <div className="flex flex-col lg:flex-row gap-[20px]">
           <div className="bg-primary w-full lg:w-[49.8%] min-h-[216px] rounded-[20px] relative overflow-hidden">
             <PrimaryHeroCard
@@ -23,7 +23,7 @@ const HeroCardsSection = () => {
           </div>
         </div>
 
-        {/* Row 2 */}
+        {/* row 2 */}
         <div className="flex flex-col lg:flex-row gap-[20px]">
           <div className="bg-secondary w-full lg:w-[59.8%] min-h-[216px] rounded-[20px] relative overflow-hidden">
             <GrayHeroCardTwo />

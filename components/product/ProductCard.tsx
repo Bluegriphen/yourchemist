@@ -27,7 +27,7 @@ const ProductCard = ({ product }: { product: Product }) => {
 
         {/* desc */}
         <div className="flex min-h-0 flex-1 w-full max-w-67.75 flex-col gap-4">
-          {/* info */}
+          
           <div className="flex h-[198px] flex-col gap-[12px]">
             <div className="flex flex-col gap-[4px] ">
               <p className="text-[20px] font-[600] text-main">
@@ -58,7 +58,7 @@ const ProductCard = ({ product }: { product: Product }) => {
             </div>
           </div>
 
-          {/* button */}
+         
           <button className="flex items-center justify-center gap-[10px] rounded-[100px] border border-primary px-[24px] py-[16px] text-[16px] font-[600] text-primary">
             Add to Cart
           </button>

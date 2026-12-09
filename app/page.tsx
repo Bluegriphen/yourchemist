@@ -1,4 +1,4 @@
-import Navbar from "@/components/layout/Navbar";
+
 import BlogSection from "@/components/section/BlogSection";
 import FAQsSection from "@/components/section/FAQsSection";
 import HeroCardsSection from "@/components/section/HeroCardsSection";
