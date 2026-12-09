@@ -6,16 +6,19 @@ import img2 from '@/public/images/image 15.svg';
 import Image from 'next/image';
 import LeftArrow from '../icons/LeftArrow';
 import RightArrow from '../icons/RightArrow';
+import { client } from '@/sanity/lib/client';
+import { SERVICE_QUERY } from '@/sanity/lib/queries';
+import { ServiceCardProps } from '@/lib/types';
 
-const ServicesSection = () => {
+const ServicesSection = async () => {
+  const serivices: ServiceCardProps[] = await client.fetch(SERVICE_QUERY);
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#DCEAC7] via-[#EBF1DB] to-[#F7D1A1] py-16 pl-6 md:pl-16 lg:pl-24 flex justify-center">
-      {/* Decorative Background Elements */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Subtle white curved lines matching the screenshot */}
         
 
         <span className="absolute top-0  origin-top-left scale-[0.45] sm:scale-75 lg:scale-100">
@@ -36,9 +39,9 @@ const ServicesSection = () => {
         </div>
       </div>
 
-      {/* Main Content Container */}
+     
       <div className="relative z-10 flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:gap-14">
-        {/* Left Column: Heading, Description, and Arrows */}
+      
         <div className="flex shrink-0 flex-col gap-5">
           <h2 className="max-w-[260px] text-[36px] font-bold leading-[1.2] text-[#053B34] md:text-[42px]">
             Hear From Our Patients
@@ -48,7 +51,7 @@ const ServicesSection = () => {
             trusted care and professional guidance.
           </p>
 
-          {/* Circular Arrow Buttons */}
+
           <div className="mt-2 flex items-center gap-3">
             <button
               type="button"
@@ -67,18 +70,19 @@ const ServicesSection = () => {
           </div>
         </div>
 
-        {/* Right Column: Cards Bleeding Off the Right Edge */}
+        
         <div className="flex w-full gap-6 overflow-visible">
-          <div className="shrink-0">
-            <ServiceCard />
-          </div>
-          <div className="shrink-0">
-            <ServiceCard />
-          </div>
-          <div className="shrink-0">
-            <ServiceCard />
-          </div>
+          {serivices.map((service)=>(
+            <div key={service._id} className='shrink-0'>
+                <ServiceCard
+                authorName={service.authorName}
+                authorRole={service.authorRole}
+                avtar={service.avtar}
+                description={service.desription} _id={''} desription={''}               />
+            </div>
+          ))}
         </div>
+
       </div>
     </section>
   );

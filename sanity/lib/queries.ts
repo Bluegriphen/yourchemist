@@ -65,3 +65,15 @@ export const TREATMENT_QUERY = defineQuery(`
     }
   }
   `)
+
+
+  export const SERVICE_QUERY = defineQuery(`
+    *[_type == "service"]{
+    _id,
+  authorName,
+  authorRole,
+  desription,
+  "avtar": avtar.asset->url
+
+}
+  `)

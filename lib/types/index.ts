@@ -121,3 +121,13 @@ export interface NavItem {
   menuKey?: MenuTabKey
   href?:string
 }
+
+
+export interface ServiceCardProps {
+  desription: string;
+  _id:string;
+  authorName:string;
+  authorRole:string;
+  avtar:string | StaticImageData;
+  description:string;
+}
