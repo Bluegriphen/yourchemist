@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Footer from "@/components/layout/Footer";
 import localFont from "next/font/local";
+import Navbar from "@/components/layout/Navbar";
 
 
 const plusJakartaSans = localFont({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="min-h-full flex flex-col"
         suppressHydrationWarning
       >
+            <Navbar />
         {children}
         <Footer />
       </body>

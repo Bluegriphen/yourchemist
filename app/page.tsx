@@ -22,13 +22,12 @@ async function getTreatments() {
 const page = async () => {
   const treatments = await getTreatments();
   return (
-    <div>
-      {/* <Navbar/> */}
-      <div className="relative isolate ">
-        <HeroBackground />
-        <Navbar />
+    <div className="relative isolate">
+      <HeroBackground />
+  
+      <div>
         <HeroSection />
-        <HeroCardsSection/>
+        <HeroCardsSection />
       </div>
 
       <TreatmentsSection treatments={treatments} />
