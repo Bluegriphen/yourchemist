@@ -49,21 +49,18 @@ export const PRODUCTS_QUERY = defineQuery(`
 
 
 export const TREATMENT_QUERY = defineQuery(`
- *[_type == "treatment"] {
-    _id,
-    id,
-    link,
+  *[_type == "treatment"]{
+  _id,
+  title,
+"img": img.asset->url,
+  links[]{
+    _key,
+    label,
     href,
-    "img": img.asset->url,
-    links[] {
-      _key,
-      link,
-      label,
-      title,
-      href,
-      slug
-    }
+    
   }
+}
+
   `)
 
 

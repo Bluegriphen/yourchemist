@@ -80,6 +80,7 @@ export interface TreatmentLink {
 
 export interface Treatment {
   _id: string;
+  title:string;
   id?: string | number;
   link?: string; 
   href?: string;
