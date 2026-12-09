@@ -20,7 +20,7 @@ const NAV_ITEMS: NavItem[] = [
     menuKey:'nhs',
   },
   {
-    label:'Everyday Aliments',
+    label:'Everyday Ailments',
     hasDropdown:true,
     menuKey:'everyday',
   },
@@ -34,7 +34,7 @@ const NAV_ITEMS: NavItem[] = [
 const Navbar = () => {
   const [activeDropdown, setActiveDropdown] = useState<MenuTabKey | null>(null)
 
-  const handeToggle = (key?: MenuTabKey)=>{
+  const handleToggle = (key?: MenuTabKey)=>{
     if(!key) return
     setActiveDropdown((prev) => (prev === key ? null : key))
   }
@@ -91,8 +91,8 @@ const Navbar = () => {
                     {item.hasDropdown ? (
                       <button
                         type="button"
-                        aria-expended={isOpen}
-                        onClick={() => handeToggle(item.menuKey)}
+                        aria-expanded={isOpen}
+                        onClick={() => handleToggle(item.menuKey)}
                         className={`flex items-center gap-1 text-[14px] font-medium transition-colors ${
                           isOpen ? 'text-primary' : 'hover:text-primary'
                         }`}
