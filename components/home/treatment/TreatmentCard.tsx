@@ -34,7 +34,9 @@ export default function TreatmentCard({ data }: TreatmentCardProps) {
                     className="group flex items-center justify-between text-[14px] font-normal text-main transition-colors hover:text-[#7DC22B]"
                   >
                     <span>{item.label}</span>
-                    <ArrowRight />
+                    <span className="transition-transform duration-200 ease-out group-hover:translate-x-1">
+                      <ArrowRight />
+                    </span>
                   </Link>
                 </li>
               ))}

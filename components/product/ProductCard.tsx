@@ -8,7 +8,7 @@ const ProductCard = ({ product }: { product: Product }) => {
     <div className="flex  flex-col gap-2.5 rounded-card border border-border bg-white p-5 shadow-[0px_4px_6px_0px_#41414114]">
       <div className="flex h-full flex-col gap-[20px]">
         {/* image */}
-        <div className="relative h-[242px] w-[273px] rounded-[16px] bg-[#CFCFCF]">
+        <div className="relative h-[242px] w-full rounded-[16px] bg-[#CFCFCF]">
           <div className="absolute right-3 top-3 z-10 flex  items-end gap-[8px]">
             {product.prescriptionOnly && (
               <Badge variant="dark">Prescription Only</Badge>

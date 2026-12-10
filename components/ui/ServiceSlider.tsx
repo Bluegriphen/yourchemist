@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import  { useRef } from "react";
 import Slider, { Settings } from "react-slick";
 import ServiceCard from "./ServiceCard";
 import LeftArrow from "../icons/LeftArrow";
@@ -18,7 +18,7 @@ const ServicesSlider = ({ services }: ServicesSliderProps) => {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 2.5,
+    slidesToShow: 2.8,
     slidesToScroll: 1,
     arrows: false,
     adaptiveHeight: false,
@@ -27,7 +27,7 @@ const ServicesSlider = ({ services }: ServicesSliderProps) => {
     pauseOnHover: true,
     responsive: [
       {
-        breakpoint: 1024,
+        breakpoint: 1390,
         settings: { slidesToShow: 2 },
       },
       {
@@ -68,25 +68,25 @@ const ServicesSlider = ({ services }: ServicesSliderProps) => {
         </div>
       </div>
 
-      <div className="h-[264px] w-full min-w-0 flex-1">
-        <Slider
-          ref={sliderRef}
-          className="[&_.slick-list]:h-[264px]"
-          {...settings}
-        >
+      
+      <div className="h-[266px] w-full flex gap-[12px]">
+        <Slider 
+         ref={sliderRef}
+         className="w-full [&_.slick-list]:h-[264px] [&_.slick-slide>div]:px-2"
+        {...settings}>
           {services.map((service) => (
-            <div key={service._id} className="">
-              <ServiceCard
-                authorName={service.authorName}
-                authorRole={service.authorRole}
-                avtar={service.avtar}
-                description={service.desription}
-                _id={service._id}
-                desription={service.desription}
-              />
-            </div>
-          ))}
+          <div key={service._id}>
+            <ServiceCard
+            authorName={service.authorName}
+            authorRole={service.authorRole}
+             avtar={service.avtar}
+              description={service.desription}
+              _id={service._id}
+              desription={service.desription}/>
+          </div>
+        ))}
         </Slider>
+        
       </div>
     </div>
   );

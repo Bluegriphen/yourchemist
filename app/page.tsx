@@ -1,4 +1,6 @@
 
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 import BlogSection from "@/components/section/BlogSection";
 import FAQsSection from "@/components/section/FAQsSection";
 import HeroCardsSection from "@/components/section/HeroCardsSection";
@@ -25,6 +27,7 @@ const page = async () => {
     <div className="relative isolate">
       <HeroBackground />
   
+            <Navbar />
       <div>
         <HeroSection />
         <HeroCardsSection />
@@ -36,6 +39,9 @@ const page = async () => {
       <StatsSection />
       <FAQsSection />
       <BlogSection />
+
+
+        <Footer />
     </div>
   );
 };

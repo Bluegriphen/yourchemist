@@ -33,9 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="min-h-full flex flex-col"
         suppressHydrationWarning
       >
-            <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   );

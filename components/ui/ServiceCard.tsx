@@ -9,7 +9,7 @@ const ServiceCard = ({
   description,
 }: ServiceCardProps) => {
   return (
-    <article className="flex h-[264px] w-[495px] shrink-0 flex-col justify-between rounded-[30px] bg-white px-6 pb-8 pt-10 shadow-[0px_10px_10px_0px_#0D1E3A08] sm:px-10 sm:pt-[54px] lg:px-[60px]">
+    <article className="flex h-[264px] w-[495px] min-w-0 flex-col justify-between rounded-[24px] bg-white px-5 pb-7 pt-8 shadow-[0px_10px_10px_0px_#0D1E3A08] sm:rounded-[30px] sm:px-8 sm:pt-10 xl:px-[60px] xl:pt-[54px]">
       <p className="line-clamp-4 pb-1 text-[16px] font-[400] text-gray">
         {description}
       </p>

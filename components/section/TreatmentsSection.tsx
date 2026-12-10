@@ -50,9 +50,9 @@ const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
 
   return (
     <section className="w-full flex justify-center items-center mt-[200px]">
-      <div className="container-page flex flex-col gap-6">
+      <div className="container-page flex flex-col gap-6 w-full max-w-[1320px]">
         <div className="flex justify-between items-center">
-          <h2 className="font-semibold text-[40px]">
+          <h2 className="font-[600] text-[40px] w-[872px]">
             Looking for Better Health? Browse Our{" "}
             <span className="text-primary">Treatments</span> or Refill Your{" "}
             <span className="text-primary">Prescriptions </span> Today

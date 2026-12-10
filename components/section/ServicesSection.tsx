@@ -11,7 +11,7 @@ const ServicesSection = async () => {
   "use cache";
   const serivices: ServiceCardProps[] = await client.fetch(SERVICE_QUERY);
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#DCEAC7] via-[#EBF1DB] to-[#F7D1A1] py-16 pl-6 md:pl-16 lg:pl-24 flex justify-center">
+    <section className="relative flex w-full justify-center overflow-hidden bg-gradient-to-r from-[#DCEAC7] via-[#EBF1DB] to-[#F7D1A1] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -34,7 +34,9 @@ const ServicesSection = async () => {
         </div>
       </div>
 
-      <ServiceSlider services={serivices} />
+      <div className="w-full max-w-[1440px] min-w-0">
+        <ServiceSlider services={serivices} />
+      </div>
     </section>
   );
 };

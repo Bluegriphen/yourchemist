@@ -26,6 +26,13 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
+    // Keep the carousel usable with touch swipes and mouse dragging, including
+    // when the user starts the gesture over a product card.
+    swipe: true,
+    touchMove: true,
+    draggable: true,
+    swipeToSlide: true,
+    touchThreshold: 8,
     beforeChange: (_oldIndex: number, newIndex: number) => {
       setCurrentSlide(newIndex)
     },
@@ -59,29 +66,32 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
   return (
     <div className="flex w-full flex-col gap-8">
 
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <h2 className="max-w-3xl text-2xl font-bold leading-snug md:text-4xl">
+      <div className="flex flex-col justify-between max-w-[1318px] w-full gap-4 md:flex-row md:items-center">
+        <h2 className="w-[75%] text-[40px] font-bold leading-snug ">
           From Everyday Relief to Ongoing Wellbeing, Discover Trusted Medicines
           &amp; <span className="text-primary">Pharmacy Essentials</span>
         </h2>
 
         <div className="flex items-center gap-4 self-end md:self-auto">
+          
           <button
             type="button"
             onClick={() => sliderRef.current?.slickPrev()}
-            aria-label="Previous products"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
-          >
-            <RightArrow />
-          </button>
-          <button
-            type="button"
-            onClick={() => sliderRef.current?.slickNext()}
             aria-label="Next products"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
           >
             
-            <LeftArrow />
+            <RightArrow />
+           
+          </button>
+          <button
+            type="button"
+            
+            onClick={() => sliderRef.current?.slickNext()}
+            aria-label="Previous products"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
+          >
+             <LeftArrow />
           </button>
         </div>
       </div>
