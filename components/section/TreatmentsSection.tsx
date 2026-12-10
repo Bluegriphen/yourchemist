@@ -49,7 +49,7 @@ const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
   };
 
   return (
-    <section className="w-full flex justify-center items-center mt-[200px]">
+    <section className="w-full flex justify-center items-center mt-[100px]">
       <div className="container-page flex flex-col gap-6 w-full max-w-[1320px]">
         <div className="flex justify-between items-center">
           <h2 className="font-[600] text-[40px] w-[872px]">

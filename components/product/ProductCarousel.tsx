@@ -20,14 +20,12 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   const settings = {
-    dots: false, 
+    dots: false,
     arrows: false,
     infinite: true,
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
-    // Keep the carousel usable with touch swipes and mouse dragging, including
-    // when the user starts the gesture over a product card.
     swipe: true,
     touchMove: true,
     draggable: true,
@@ -53,7 +51,7 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
   }
 
   const totalDots = 5
-  const activeDotPosition = 2 
+  const activeDotPosition = 2
 
   const handleDotClick = (dotIndex: number) => {
     if (!products.length) return
@@ -73,25 +71,26 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
         </h2>
 
         <div className="flex items-center gap-4 self-end md:self-auto">
-          
+
           <button
             type="button"
-            onClick={() => sliderRef.current?.slickPrev()}
+
+            onClick={() => sliderRef.current?.slickNext()}
             aria-label="Next products"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
           >
-            
+
             <RightArrow />
-           
+
           </button>
           <button
             type="button"
-            
-            onClick={() => sliderRef.current?.slickNext()}
+
+            onClick={() => sliderRef.current?.slickPrev()}
             aria-label="Previous products"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-500/50 transition hover:border-primary hover:bg-primary/10"
           >
-             <LeftArrow />
+            <LeftArrow />
           </button>
         </div>
       </div>
@@ -116,11 +115,10 @@ const ProductCarousel = ({ products }: ProductCarouselProps) => {
               type="button"
               onClick={() => handleDotClick(index)}
               aria-label={`Slide navigation ${index + 1}`}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                isCenterPill
+              className={`h-2.5 rounded-full transition-all duration-300 ${isCenterPill
                   ? 'w-7 bg-primary'
                   : 'w-2.5 bg-[#D9D9D9] hover:bg-gray-400'
-              }`}
+                }`}
             />
           )
         })}

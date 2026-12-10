@@ -1,6 +1,6 @@
 "use client";
 
-import  { useRef } from "react";
+import { useRef } from "react";
 import Slider, { Settings } from "react-slick";
 import ServiceCard from "./ServiceCard";
 import LeftArrow from "../icons/LeftArrow";
@@ -18,13 +18,12 @@ const ServicesSlider = ({ services }: ServicesSliderProps) => {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 2.8,
+    slidesToShow: 2.7,
     slidesToScroll: 1,
     arrows: false,
     adaptiveHeight: false,
     autoplay: true,
     autoplaySpeed: 4000,
-    pauseOnHover: true,
     responsive: [
       {
         breakpoint: 1390,
@@ -68,25 +67,25 @@ const ServicesSlider = ({ services }: ServicesSliderProps) => {
         </div>
       </div>
 
-      
+
       <div className="h-[266px] w-full flex gap-[12px]">
-        <Slider 
-         ref={sliderRef}
-         className="w-full [&_.slick-list]:h-[264px] [&_.slick-slide>div]:px-2"
-        {...settings}>
+        <Slider
+          ref={sliderRef}
+          className="w-full [&_.slick-list]:h-[264px] [&_.slick-slide>div]:px-100"
+          {...settings}>
           {services.map((service) => (
-          <div key={service._id}>
-            <ServiceCard
-            authorName={service.authorName}
-            authorRole={service.authorRole}
-             avtar={service.avtar}
-              description={service.desription}
-              _id={service._id}
-              desription={service.desription}/>
-          </div>
-        ))}
+            <div key={service._id}>
+              <ServiceCard
+                authorName={service.authorName}
+                authorRole={service.authorRole}
+                avtar={service.avtar}
+                description={service.desription}
+                _id={service._id}
+                desription={service.desription} />
+            </div>
+          ))}
         </Slider>
-        
+
       </div>
     </div>
   );
