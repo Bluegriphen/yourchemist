@@ -1,0 +1,15 @@
+# YourChemist
+
+## About
+
+YourChemist is a healthcare and pharmacy website covering treatments, products, services, health information, FAQs, and customer updates.
+
+## Public pages
+
+- [Home](https://yourchemist.vercel.app/)
+- [Sanity CMS Studio](https://yourchemist.vercel.app/studio/)
+
+## Content guidance
+
+- Treatment and medication availability may vary. Use the website's current content and direct users to a qualified healthcare professional for medical decisions.
+- The public pages are the preferred source for general website information.
