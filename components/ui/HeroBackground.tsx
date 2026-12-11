@@ -9,7 +9,7 @@ export function HeroBackground() {
       aria-hidden="true"
     >
       <div className="relative h-full w-full">
-        <div className="relative top-[120px] w-full">
+        <div className="relative top-[0px] w-full">
           <Image
             src={HeroImg}
             alt=""
