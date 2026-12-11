@@ -2,9 +2,6 @@
 
 import { useRef } from "react";
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-
 import LeftArrow from "../icons/LeftArrow";
 import RightArrow from "../icons/RightArrow";
 import TreatmentCard from "../home/treatment/TreatmentCard";
@@ -16,6 +13,7 @@ import photo from "../../public/images/iPhone 12 Pro.svg";
 import PhoneIcon from "../icons/PhoneIcon";
 import LogoIcon from "../../public/Logo.svg";
 import { Treatment } from "@/lib/types";
+
 interface TreatmentsSectionProps {
   treatments: Treatment[];
 }
@@ -80,7 +78,7 @@ const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
         {/* treatment card */}
         <div className="grid gap-6 lg:grid-cols-3 items-stretch">
           <div className="lg:col-span-2 min-w-0">
-            {treatments.length > 0 && (
+            {treatments.length > 0 ? (
               <Slider
                 ref={sliderRef}
                 {...settings}
@@ -92,6 +90,12 @@ const TreatmentsSection = ({ treatments = [] }: TreatmentsSectionProps) => {
                   </div>
                 ))}
               </Slider>
+            ) : (
+              <div className="flex min-h-[539px] items-center justify-center rounded-[20px] bg-bg-soft px-6 text-center">
+                <p className="text-gray">
+                  Treatments will appear here soon.
+                </p>
+              </div>
             )}
           </div>
 

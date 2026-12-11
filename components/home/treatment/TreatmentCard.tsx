@@ -30,7 +30,7 @@ export default function TreatmentCard({ data }: TreatmentCardProps) {
               {data.links.map((item, index) => (
                 <li key={item._key || item.slug?.current || index}>
                   <Link
-                    href={item.slug?.current ? `/treatments/${item.slug.current}` : item.href || "#"}
+                    href={item.href || (item.slug?.current ? `/treatments/${item.slug.current}` : "#")}
                     className="group flex items-center justify-between text-[14px] font-normal text-main transition-colors hover:text-[#7DC22B]"
                   >
                     <span>{item.label}</span>

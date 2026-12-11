@@ -8,21 +8,25 @@ import { HeroSection } from "@/components/section/HeroSection";
 import ProductSection from "@/components/section/ProductSection";
 import ServicesSection from "@/components/section/ServicesSection";
 import StatsSection from "@/components/section/StatsSection";
-import TreatmentsSection from "@/components/section/TreatmentsSection";
+import TreatmentsData from "@/components/section/TreatmentsData";
 import { HeroBackground } from "@/components/ui/HeroBackground";
+import { Suspense } from "react";
 
-import { Treatment } from "@/lib/types";
-import { client } from "@/sanity/lib/client";
-import { TREATMENT_QUERY } from "@/sanity/lib/queries";
-import { cacheLife } from "next/cache";
-
-async function getTreatments() {
-  "use cache";
-  cacheLife("hours");
-  return await client.fetch<Treatment[]>(TREATMENT_QUERY);
+function TreatmentsFallback() {
+  return (
+    <section className="mt-[100px] flex w-full justify-center" aria-busy="true">
+      <div className="container-page flex w-full max-w-[1320px] flex-col gap-6 px-4">
+        <div className="h-24 max-w-[872px] animate-pulse rounded-card bg-gray-100" />
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="h-[539px] animate-pulse rounded-card bg-gray-100 lg:col-span-2" />
+          <div className="h-[539px] animate-pulse rounded-card bg-gray-100" />
+        </div>
+      </div>
+    </section>
+  );
 }
+
 const page = async () => {
-  const treatments = await getTreatments();
   return (
     <div className="relative isolate">
       <HeroBackground />
@@ -33,14 +37,14 @@ const page = async () => {
         <HeroCardsSection />
       </div>
 
-      <TreatmentsSection treatments={treatments} />
+      <Suspense fallback={<TreatmentsFallback />}>
+        <TreatmentsData />
+      </Suspense>
       <ProductSection />
       <ServicesSection />
       <StatsSection />
       <FAQsSection />
       <BlogSection />
-
-
         <Footer />
     </div>
   );

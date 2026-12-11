@@ -49,7 +49,7 @@ export const PRODUCTS_QUERY = defineQuery(`
 
 
 export const TREATMENT_QUERY = defineQuery(`
-  *[_type == "treatment"]{
+  *[_type == "treatment"] | order(_createdAt asc){
   _id,
   title,
 "img": img.asset->url,
@@ -57,7 +57,9 @@ export const TREATMENT_QUERY = defineQuery(`
     _key,
     label,
     href,
-    
+    slug {
+      current
+    }
   }
 }
 
