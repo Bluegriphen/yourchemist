@@ -5,6 +5,7 @@ import BlogSection from "@/components/section/BlogSection";
 import FAQsSection from "@/components/section/FAQsSection";
 import HeroCardsSection from "@/components/section/HeroCardsSection";
 import { HeroSection } from "@/components/section/HeroSection";
+import MobileAppBanner from "@/components/section/MobileAppBanner";
 import ProductSection from "@/components/section/ProductSection";
 import ServicesSection from "@/components/section/ServicesSection";
 import StatsSection from "@/components/section/StatsSection";
@@ -48,18 +49,11 @@ const page = async () => {
       <Suspense fallback={<TreatmentsFallback />}>
         <TreatmentsData />
       </Suspense>
-      <Suspense fallback={<SectionFallback className="h-[420px]" />}>
-        <ProductSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback className="h-[360px]" />}>
-        <ServicesSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback className="h-56" />}>
-        <StatsSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback className="h-[420px]" />}>
-        <FAQsSection />
-      </Suspense>
+      <ProductSection />
+      <ServicesSection />
+      <MobileAppBanner/>
+      <StatsSection />
+      <FAQsSection />
       <BlogSection />
         <Footer />
     </div>
