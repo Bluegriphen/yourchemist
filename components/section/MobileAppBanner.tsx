@@ -8,11 +8,12 @@ import Phone from "../../public/images/PhoneImage.svg";
 
 const MobileAppBanner = () => {
   return (
-    <section className="relative flex w-full justify-center overflow-hidden bg-[#4A5C6D] px-6 md:px-12">
-      <div className="relative z-10 grid w-full max-w-[1440px] mx-auto items-center gap-10 lg:grid-cols-2">
+    <section className="relative flex w-full justify-center overflow-hidden mt-[80px]  ">
+      <div className="relative z-10 grid w-full   mx-auto items-center gap-10 px-10  bg-[#4A5C6D] rounded-[16px]  lg:grid-cols-2 max-w-[1440px]">
         {/* Left content */}
-        <div className="flex flex-col gap-[36px]">
-          <div className="flex gap-[20px]">
+        <div className="py-10 md:py-14 lg:py-15">
+         <div className="flex flex-col gap-[36px]  ">
+           <div className="flex gap-[20px]">
             <Image src={photoOne} alt="NHS services" />
             <AppRating />
           </div>
@@ -27,12 +28,17 @@ const MobileAppBanner = () => {
             <PlayStore />
             <AppStore />
           </div>
+         </div>
         </div>
 
         {/* Right section */}
-        <div className="flex justify-center lg:justify-end">
-          <Image src={Phone} alt="phone" />
-        </div>
+        <div className="flex justify-center self-end h-[90%] absolute right-18">
+  <Image
+    src={Phone}
+    alt="phone"
+    className="block h-auto object-cover"
+  />
+</div>
         <div className="absolute top-0 right-0 pointer-events-none">
           <svg
             width="350"
@@ -65,3 +71,9 @@ const MobileAppBanner = () => {
 };
 
 export default MobileAppBanner;
+
+
+
+
+
+
