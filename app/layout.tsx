@@ -27,10 +27,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={` ${skModernist.variable} antialiased`}
     >
-      <head>
-        <link rel="stylesheet" href="https://typekit.net" />
-      </head>
-
       <body
         className="min-h-full flex flex-col"
         suppressHydrationWarning

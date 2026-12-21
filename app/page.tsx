@@ -26,6 +26,14 @@ function TreatmentsFallback() {
   );
 }
 
+function SectionFallback({ className = "h-72" }: { className?: string }) {
+  return (
+    <section className="flex w-full justify-center px-4 py-10" aria-busy="true">
+      <div className={`w-full max-w-[1320px] animate-pulse rounded-card bg-gray-100 ${className}`} />
+    </section>
+  );
+}
+
 const page = async () => {
   return (
     <div className="relative isolate">
@@ -40,10 +48,18 @@ const page = async () => {
       <Suspense fallback={<TreatmentsFallback />}>
         <TreatmentsData />
       </Suspense>
-      <ProductSection />
-      <ServicesSection />
-      <StatsSection />
-      <FAQsSection />
+      <Suspense fallback={<SectionFallback className="h-[420px]" />}>
+        <ProductSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback className="h-[360px]" />}>
+        <ServicesSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback className="h-56" />}>
+        <StatsSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback className="h-[420px]" />}>
+        <FAQsSection />
+      </Suspense>
       <BlogSection />
         <Footer />
     </div>
