@@ -27,6 +27,14 @@ function TreatmentsFallback() {
   );
 }
 
+function SectionFallback({ className = "h-72" }: { className?: string }) {
+  return (
+    <section className="flex w-full justify-center px-4 py-10" aria-busy="true">
+      <div className={`w-full max-w-[1320px] animate-pulse rounded-card bg-gray-100 ${className}`} />
+    </section>
+  );
+}
+
 const page = async () => {
   return (
     <div className="relative isolate">
